@@ -1,0 +1,86 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <TableSelectDialog
+        id="itemSelectionDialog"
+        noDataText="Nenhum item encontrado"
+        title="Selecionar item"        
+        search=".onSearchItems"
+        confirm=".onConfirmItemSelection"
+        cancel=".onCancelItemSelection"
+        items="{
+            path: '/items'
+        }">
+        <ColumnListItem vAlign="Middle">
+            <cells>
+                <ObjectIdentifier title="{OrdemVenda}" />
+                <Text text="{Fatura}" />
+                <Text text="{NumDoc}"/>
+                <Text text="{Centro}"/>
+                <Text text="{Cliente}"/>
+                <Text text="{Item}"/>
+                <Text text="{Material}"/>
+                <ObjectNumber
+                    number="{
+                        path: 'VlTotal',
+                        type: 'sap.ui.model.type.Float',
+                        formatOptions: {
+                            minFractionDigits: 2,
+                            maxFractionDigits: 2
+                        }
+                    }"
+                    unit="BRL"
+                    state="None"/>
+            </cells>
+        </ColumnListItem>
+        <columns>
+            <Column width="12em">
+                <header>
+                    <Text text="Ordem de venda"/>
+                </header>
+            </Column>
+            
+            <Column minScreenWidth="Tablet" demandPopin="true">
+                <header>
+                    <Text text="Fatura"/>
+                </header>
+            </Column>
+            
+            <Column minScreenWidth="Tablet" demandPopin="true">
+                <header>
+                    <Text text="Nº Doc"/>
+                </header>
+            </Column>
+            
+            <Column minScreenWidth="Desktop" demandPopin="true">
+                <header>
+                    <Text text="Centro"/>
+                </header>
+            </Column>
+            
+            <Column minScreenWidth="Tablet" demandPopin="true">
+                <header>
+                    <Text text="Cliente"/>
+                </header>
+            </Column>
+            
+            <Column minScreenWidth="Tablet" demandPopin="true">
+                <header>
+                    <Text text="Item"/>
+                </header>
+            </Column>
+            
+            <Column minScreenWidth="Desktop" demandPopin="true">
+                <header>
+                    <Text text="Material"/>
+                </header>
+            </Column>
+            
+            <Column hAlign="End">
+                <header>
+                    <Text text="Valor total"/>
+                </header>
+            </Column>
+        </columns>
+    </TableSelectDialog>
+</core:FragmentDefinition>

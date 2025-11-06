@@ -1,0 +1,96 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:macros="sap.fe.macros"
+    xmlns:html="http://www.w3.org/1999/xhtml" controllerName="fo.fo.ext.main.Main">
+    <Page id="Main">
+        <customHeader>
+            <Bar id="mainBar">
+                <contentMiddle>
+                    <Image 
+                        id="headerImage" 
+                        src="images/logo.png" 
+                        height="2.5rem"/>
+                </contentMiddle>
+            </Bar>
+        </customHeader>
+        <content>
+            <HBox id="titleBox" justifyContent="Center" class="sapUiMediumMarginTop">
+                <Title id="pageTitle" text="FO App" level="H2" titleStyle="H2"/>
+            </HBox>
+
+            <VBox id="formContainer" class="sapUiSmallMargin">
+                <items>
+                    <Label id="labelTipoDeFO" text="Tipo de FO" required="true" class="sapUiTinyMarginTop"/>
+                    <Select 
+                        id="selecaoTipoDeFO"
+                        width="100%"
+                        forceSelection="false"
+                        required="true"
+                        items="{/MCTipoFOSet}"
+                        class="sapUiSmallMarginBottom">
+                        <core:Item id="itemTipoDeFO" key="{Fotip}" text="{Fotip}"/>
+                    </Select>
+
+                    <Label id="labelTipoDeDocumento" text="Tipo de documento" required="true" class="sapUiTinyMarginTop"/>
+                    <Select
+                        id="campoTipoDocumento"
+                        width="100%"
+                        forceSelection="false"
+                        required="true"
+                        items="{/MCTipoDocumentoSet}"
+                        class="sapUiSmallMarginBottom">
+                        <core:Item id="itemTipoDocumeto" key="{TipoDoc}" text="{TipoDoc}"/>
+                    </Select>
+
+                    <Label id="labelNumero" text="Nº" required="true" class="sapUiTinyMarginTop"/>
+                    <SearchField
+                        id="campoNumero"
+                        width="100%"
+                        search="onBuscar"
+                        class="sapUiSmallMarginBottom"/>
+
+                    <Label id="labelCampoObservacao" text="Observação" required="true" class="sapUiTinyMarginTop"/>
+                    <TextArea
+                        id="campoObservacao"
+                        width="100%"
+                        rows="4"
+                        placeholder="Insira a observação"
+                        growing="true"
+                        growingMaxLines="10"
+                        class="sapUiSmallMarginBottom"/>
+                    
+                    <Button
+                        id="botaoCriarFO"
+                        text="Criar FO"
+                        type="Emphasized"
+                        width="100%"
+                        press="onCriarFO"
+                        class="sapUiSmallMarginTop"/>
+                </items>
+            </VBox>
+        </content>
+        <footer>
+            <Bar id="footerBar">
+                <contentMiddle>
+                    <Button 
+                        id="footerCameraButton"
+                        icon="sap-icon://camera"
+                        type="Emphasized"
+                        press="onFooterCamera"/>
+                    <Button 
+                        id="footerPictureButton"
+                        icon="sap-icon://picture"
+                        enabled="false"
+                        type="Default"
+                        press="onFooterPicture"
+                        tooltip="Galeria de Fotos">
+                        <customData>
+                            <BadgeCustomData
+                                key="badge"
+                                value="0"
+                                visible="false"/>
+                        </customData>
+                    </Button>
+                </contentMiddle>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

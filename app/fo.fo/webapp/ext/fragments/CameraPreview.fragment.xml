@@ -1,0 +1,65 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:html="http://www.w3.org/1999/xhtml">
+    <Dialog
+        id="cameraDialog"
+        title="Camera Preview"
+        stretch="true"
+        showHeader="true"
+        horizontalScrolling="false"
+        verticalScrolling="false"
+        afterClose=".onCloseCamera"
+        contentWidth="100%"
+        contentHeight="100%"
+        class="cameraDialogFull">
+        <!-- Custom Header with Close Icon -->
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button
+                        icon="sap-icon://decline"
+                        type="Transparent"
+                        press=".onCloseCamera"/>
+                </contentLeft>
+            </Bar>
+        </customHeader>
+        <!-- Content: Fullscreen Camera Preview -->
+        <content>
+            <html:video
+                id="videoPreview"
+                autoplay="true"
+                playsinline="true"
+                style="width: 100%;
+                       height: 100%;
+                       object-fit: cover;
+                       background-color: #000;
+                       display: block;"
+            />
+        </content>
+        <!-- Custom Footer with Gallery (with badge) and Camera Buttons -->
+        <beginButton>
+            <Button
+                id="galleryButton"
+                icon="sap-icon://picture"
+                enabled="false"
+                type="Transparent"
+                press=".onOpenGallery"
+                tooltip="Open Gallery">
+                <customData>
+                    <BadgeCustomData
+                        key="badge"
+                        value=""
+                        visible="true"/>
+                </customData>
+            </Button>
+        </beginButton>
+        <endButton>
+            <Button
+                icon="sap-icon://camera"
+                type="Emphasized"
+                press=".onTakePicture"
+                tooltip="Take Picture"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

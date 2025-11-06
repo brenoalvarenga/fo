@@ -1,0 +1,1 @@
+using foService as service from '../../srv/service';

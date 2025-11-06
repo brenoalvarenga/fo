@@ -1,0 +1,51 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog
+        id="galleryDialog"
+        title="Galeria de Fotos"
+        stretch="true"
+        showHeader="true"
+        horizontalScrolling="false"
+        verticalScrolling="false"
+        afterClose=".onCloseGallery"
+        contentWidth="100%"
+        contentHeight="100%"
+        class="galleryDialogFull">
+        <!-- Custom Header with Close Icon -->
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button
+                        icon="sap-icon://decline"
+                        type="Transparent"
+                        press=".onCloseGallery"
+                        tooltip="Fechar"/>
+                </contentLeft>
+            </Bar>
+        </customHeader>
+        <!-- Content: Fullscreen Photo Carousel -->
+        <content>
+            <Carousel
+                id="photoCarousel"
+                loop="false"
+                height="100%"
+                width="100%">
+                <customLayout>
+                    <CarouselLayout/>
+                </customLayout>
+                <pages>
+                    <!-- Photos will be added dynamically -->
+                </pages>
+            </Carousel>
+        </content>
+        <!-- Footer: Delete Button -->
+        <beginButton>
+            <Button
+                text="Excluir"
+                icon="sap-icon://delete"
+                type="Reject"
+                press=".onDeleteCurrentPhoto"/>
+        </beginButton>
+    </Dialog>
+</core:FragmentDefinition>
